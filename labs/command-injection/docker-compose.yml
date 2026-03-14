@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8085:80"
+    cap_add:
+      - NET_RAW

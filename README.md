@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 0xLab — Learn. Exploit. Master.
 
-## Getting Started
+A production-grade cybersecurity training platform where users can practice real-world web vulnerabilities in isolated Docker environments.
 
-First, run the development server:
+## 🚀 Features
 
+- **CTF-Style Labs** — Practice SQL Injection, XSS, CSRF, File Upload, Command Injection
+- **Docker Isolated Environments** — Each lab runs in its own container
+- **Flag Submission System** — SHA256 hashed flags with rate limiting
+- **Gamification** — Points, leaderboard, achievements, hints
+- **Admin Panel** — Create, edit, delete labs and manage users
+- **Authentication** — Supabase Auth with protected routes
+
+## 🛠 Tech Stack
+
+- **Frontend** — Next.js 15 (App Router), React, Tailwind CSS, shadcn/ui
+- **Backend** — Next.js API Routes, Supabase
+- **Database** — PostgreSQL (Supabase)
+- **Auth** — Supabase Auth
+- **Labs** — Docker, PHP, MySQL
+
+## 📦 Installation
+
+### Prerequisites
+- Node.js 18+
+- Docker & Docker Compose
+- Supabase account
+
+### Setup
+
+1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/yourusername/0xlab.git
+cd 0xlab
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Setup environment variables
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Fill in your Supabase credentials:
+```
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+```
 
-## Learn More
+4. Run database migrations in Supabase SQL Editor (see `/supabase` folder)
 
-To learn more about Next.js, take a look at the following resources:
+5. Start the development server
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+6. Start Docker labs
+```bash
+cd labs/sql-injection && docker-compose up -d
+cd labs/xss && docker-compose up -d
+cd labs/csrf && docker-compose up -d
+cd labs/file-upload && docker-compose up -d
+cd labs/command-injection && docker-compose up -d
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔬 Lab Categories
 
-## Deploy on Vercel
+| Category | Port | Difficulty |
+|----------|------|------------|
+| SQL Injection | 8081 | Easy |
+| XSS | 8082 | Easy |
+| CSRF | 8083 | Medium |
+| File Upload | 8084 | Medium |
+| Command Injection | 8085 | Hard |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🗄 Project Structure
+```
+0xlab/
+├── app/                    # Next.js App Router
+│   ├── admin/             # Admin panel
+│   ├── api/               # API routes
+│   ├── dashboard/         # User dashboard
+│   ├── labs/              # Labs pages
+│   ├── leaderboard/       # Leaderboard
+│   └── profile/           # User profiles
+├── components/            # React components
+│   └── landing/           # Landing page components
+├── labs/                  # Docker vulnerability labs
+│   ├── sql-injection/
+│   ├── xss/
+│   ├── csrf/
+│   ├── file-upload/
+│   └── command-injection/
+├── lib/                   # Supabase clients
+└── types/                 # TypeScript types
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔐 Security
+
+- SHA256 hashed flags
+- Rate limiting on flag submissions (5 attempts per minute)
+- Row Level Security (RLS) on all database tables
+- Protected routes via middleware
+- Admin role verification
+
+## 📝 License
+
+MIT License — feel free to use for educational purposes.
+
+## 👤 Author
+
+Built with ❤️ for the security community.
